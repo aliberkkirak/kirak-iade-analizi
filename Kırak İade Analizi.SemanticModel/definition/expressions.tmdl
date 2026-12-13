@@ -1,0 +1,44 @@
+expression Satislar_2024 =
+		let
+		  Kaynak = Csv.Document(File.Contents("C:\KirakCV\Veri\Satislar_2024.csv"), [Delimiter = ";", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+		  #"Yükseltilen üst bilgiler" = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+		  #"Değiştirilen sütun türü" = Table.TransformColumnTypes(#"Yükseltilen üst bilgiler", {{"SiparisNo", type text}, {"Tarih", type date}, {"MusteriKodu", type text}, {"UrunKodu", type text}, {"Adet", Int64.Type}, {"BirimFiyat", type number}, {"IskontoOrani", type number}}, "tr")
+		in
+		  #"Değiştirilen sütun türü"
+	lineageTag: 6fefe0fb-64dc-42da-a551-e565a725a215
+
+	annotation PBI_ResultType = Table
+
+expression Satislar_2025 =
+		let
+		  Kaynak = Csv.Document(File.Contents("C:\KirakCV\Veri\Satislar_2025.csv"), [Delimiter = ";", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+		  #"Yükseltilen üst bilgiler" = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+		  #"Değiştirilen sütun türü" = Table.TransformColumnTypes(#"Yükseltilen üst bilgiler", {{"SiparisNo", type text}, {"Tarih", type date}, {"MusteriKodu", type text}, {"UrunKodu", type text}, {"Adet", Int64.Type}, {"BirimFiyat", type number}, {"IskontoOrani", type number}}, "tr")
+		in
+		  #"Değiştirilen sütun türü"
+	lineageTag: 9e5c7301-09f8-425e-ae7a-3f7ba6247b5a
+
+	annotation PBI_ResultType = Table
+
+expression Satislar_2026 =
+		let
+		  Kaynak = Csv.Document(File.Contents("C:\KirakCV\Veri\Satislar_2026.csv"), [Delimiter = ";", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+		  #"Yükseltilen üst bilgiler" = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+		  #"Değiştirilen sütun türü" = Table.TransformColumnTypes(#"Yükseltilen üst bilgiler", {{"SiparisNo", type text}, {"Tarih", type date}, {"MusteriKodu", type text}, {"UrunKodu", type text}, {"Adet", Int64.Type}, {"BirimFiyat", type number}, {"IskontoOrani", type number}}, "tr")
+		in
+		  #"Değiştirilen sütun türü"
+	lineageTag: 7eff1411-e732-4cc7-851d-fbdf3cb23592
+
+	annotation PBI_ResultType = Table
+
+expression 'Maliyet Artisi' =
+		let
+		  Kaynak = Csv.Document(File.Contents("C:\KirakCV\Veri\Maliyet Artisi.csv"), [Delimiter = ";", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+		  #"Yükseltilen üst bilgiler" = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+		  #"Değiştirilen sütun türü" = Table.TransformColumnTypes(#"Yükseltilen üst bilgiler", {{"Yil", Int64.Type}, {"MaliyetCarpani", type number}}, "tr")
+		in
+		  #"Değiştirilen sütun türü"
+	lineageTag: 44f56d13-a1f0-471c-aeac-49ce94d07662
+
+	annotation PBI_ResultType = Table
+

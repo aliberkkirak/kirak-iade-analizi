@@ -1,0 +1,59 @@
+table Urunler
+	lineageTag: f02b1b98-e72c-4eb1-896d-5f1ae7a56148
+
+	column UrunKodu
+		dataType: string
+		lineageTag: 15e7207b-90a7-4113-a7be-bb170d910bcc
+		summarizeBy: none
+		sourceColumn: UrunKodu
+
+		annotation SummarizationSetBy = Automatic
+
+	column UrunAdi
+		dataType: string
+		lineageTag: dbf694d0-70af-4c6e-b4a4-d29f7d50e588
+		summarizeBy: none
+		sourceColumn: UrunAdi
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kategori
+		dataType: string
+		lineageTag: 95a5501c-8a04-4711-bb72-75875b7fc440
+		summarizeBy: none
+		sourceColumn: Kategori
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirimMaliyet2024
+		dataType: double
+		lineageTag: 0876250c-c368-4ac1-868e-ba0efb6b9a73
+		summarizeBy: sum
+		sourceColumn: BirimMaliyet2024
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ListeFiyati2024
+		dataType: double
+		lineageTag: 0ce9683f-38e8-4a56-b078-7d8ddd055f16
+		summarizeBy: sum
+		sourceColumn: ListeFiyati2024
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Urunler = m
+		mode: import
+		source =
+				let
+				  Kaynak = Csv.Document(File.Contents("C:\KirakCV\Veri\Urunler.csv"), [Delimiter = ";", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Yükseltilen üst bilgiler" = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+				  #"Değiştirilen sütun türü" = Table.TransformColumnTypes(#"Yükseltilen üst bilgiler", {{"UrunKodu", type text}, {"UrunAdi", type text}, {"Kategori", type text}, {"BirimMaliyet2024", type number}, {"ListeFiyati2024", type number}}, "tr")
+				in
+				  #"Değiştirilen sütun türü"
+
+	annotation PBI_ResultType = Table
+

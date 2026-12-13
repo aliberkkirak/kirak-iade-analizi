@@ -1,0 +1,54 @@
+table Takvim
+	lineageTag: c736deb8-c3a8-4bd2-8602-3966ca3e612c
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: c5bbb3a1-8af5-479d-afab-6f5edc1f0abe
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Yil
+		formatString: 0
+		lineageTag: 1b9b00d4-8906-4819-a3ca-8e223332b153
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Yil]
+
+		annotation SummarizationSetBy = Automatic
+
+	column AyNo
+		formatString: 0
+		lineageTag: 2f508d55-7be0-4242-9d4a-d285eecfbba0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AyNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ay
+		lineageTag: cc74dc7d-61e5-4001-8484-a2225f25812a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ay]
+		sortByColumn: AyNo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Takvim = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2024, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+				    "Yil", YEAR ( [Date] ),
+				    "AyNo", MONTH ( [Date] ),
+				    "Ay", FORMAT ( [Date], "mmm" )
+				)
+
+	annotation PBI_Id = 1649a74c1aa348618bbd12588633ec9d
+

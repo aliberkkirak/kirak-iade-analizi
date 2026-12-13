@@ -1,0 +1,195 @@
+table Iadeler
+	lineageTag: 2adc509f-2643-4180-8fdb-9c9e43c626f1
+
+	measure 'İade Tutarı' = SUM ( Iadeler[IadeTutari] )
+		formatString: #,0
+		lineageTag: 0ffa14d0-44a4-40e7-ad4a-766d3049a197
+
+	measure 'İade Oranı' = DIVIDE ( [İade Tutarı], [Ciro] )
+		formatString: 0.00%
+		lineageTag: f961d7eb-93a1-471f-a153-63f15e244ee6
+
+	measure 'İade Sayısı' = COUNTROWS ( Iadeler )
+		formatString: #,0
+		lineageTag: 87c70638-c137-4f72-b479-0e5fe6123a98
+
+	measure 'İade Tutarı GY' = CALCULATE ( [İade Tutarı], SAMEPERIODLASTYEAR ( Takvim[Date] ) )
+		formatString: #,0
+		lineageTag: 38a97f05-d270-47fd-b1a1-092646872166
+
+	measure 'İade Oranı GY' = CALCULATE ( [İade Oranı], SAMEPERIODLASTYEAR ( Takvim[Date] ) )
+		formatString: 0.00%
+		lineageTag: 18b9a107-ab82-4476-9c7c-d743c5c5364d
+
+	measure 'İade Sayısı GY' = CALCULATE ( [İade Sayısı], SAMEPERIODLASTYEAR ( Takvim[Date] ) )
+		formatString: #,0
+		lineageTag: 06b41a83-293e-43f1-862f-16d69d929aee
+
+	measure 'Oran Değişim' =
+			VAR g = [İade Oranı GY]
+			VAR d = [İade Oranı] - g
+			RETURN IF ( ISBLANK ( g ), "Önceki yıl yok", IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ) * 100, "0.00" ) & " puan  geçen yıla göre" )
+		lineageTag: 883586ab-1592-41a9-971b-dc0d76a32582
+
+	measure 'Tutar Değişim' =
+			VAR g = [İade Tutarı GY]
+			VAR b = DIVIDE ( [İade Tutarı] - g, g )
+			RETURN IF ( ISBLANK ( g ), "Önceki yıl yok", IF ( b >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( b ), "0.0%" ) & "  geçen yıla göre" )
+		lineageTag: f875a3bd-8de9-4723-9f1f-66e5892914cd
+
+	measure 'Sayı Değişim' =
+			VAR g = [İade Sayısı GY]
+			VAR b = DIVIDE ( [İade Sayısı] - g, g )
+			RETURN IF ( ISBLANK ( g ), "Önceki yıl yok", IF ( b >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( b ), "0.0%" ) & "  geçen yıla göre" )
+		lineageTag: 879647c5-d6f9-4a54-a6d1-daa3faaa7833
+
+	measure 'Oran Renk' = IF ( [İade Oranı] > [İade Oranı GY], "#B3261E", "#1E8E5A" )
+		lineageTag: 959c1e65-e10f-4b32-83c5-8c3ffeff8121
+
+	measure 'Tutar Renk' = IF ( [İade Tutarı] > [İade Tutarı GY], "#B3261E", "#1E8E5A" )
+		lineageTag: 999b98a9-df44-42bf-8749-dfe4c5426aa1
+
+	measure 'Sayı Renk' = IF ( [İade Sayısı] > [İade Sayısı GY], "#B3261E", "#1E8E5A" )
+		lineageTag: 79cff952-80bc-4619-b849-c25cb266353d
+
+	measure 'Sorunlu Kategori' =
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( Urunler[Kategori] ), "@o", [İade Oranı] ), NOT ISBLANK ( [@o] ) )
+			RETURN MAXX ( TOPN ( 1, t, [@o], DESC ), Urunler[Kategori] )
+		lineageTag: 87dd9434-d6af-42da-a6ec-3520ec545687
+
+	measure 'Sorunlu Kategori Metni' =
+			VAR k = [Sorunlu Kategori]
+			VAR o = CALCULATE ( [İade Oranı], Urunler[Kategori] = k )
+			VAR g = CALCULATE ( [İade Oranı GY], Urunler[Kategori] = k )
+			VAR n = CALCULATE ( MAXX ( TOPN ( 1, ADDCOLUMNS ( VALUES ( Iadeler[Neden] ), "@t", [İade Tutarı] ), [@t], DESC ), Iadeler[Neden] ), Urunler[Kategori] = k )
+			RETURN "İade oranı " & FORMAT ( o, "0.0%" ) & IF ( NOT ISBLANK ( g ), " (geçen yıl " & FORMAT ( g, "0.0%" ) & ")", "" ) & ", en sık neden: " & n
+		lineageTag: 727dd331-2e2b-460e-808c-7e8cd4feb41c
+
+	measure 'Sorunlu Bölge' =
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( Musteriler[Bolge] ), "@o", [İade Oranı] ), NOT ISBLANK ( [@o] ) )
+			RETURN MAXX ( TOPN ( 1, t, [@o], DESC ), Musteriler[Bolge] )
+		lineageTag: e68b6424-b166-41b9-8bdb-b14ca91d0155
+
+	measure 'Sorunlu Bölge Metni' =
+			VAR b = [Sorunlu Bölge]
+			VAR o = CALCULATE ( [İade Oranı], Musteriler[Bolge] = b )
+			VAR n = CALCULATE ( MAXX ( TOPN ( 1, ADDCOLUMNS ( VALUES ( Iadeler[Neden] ), "@t", [İade Tutarı] ), [@t], DESC ), Iadeler[Neden] ), Musteriler[Bolge] = b )
+			RETURN "İade oranı " & FORMAT ( o, "0.0%" ) & " (genel " & FORMAT ( [İade Oranı], "0.0%" ) & "), en sık neden: " & n
+		lineageTag: b4aed81b-5017-45ed-9f41-0c6db9d6d326
+
+	measure 'Baskın Neden' = MAXX ( TOPN ( 1, ADDCOLUMNS ( VALUES ( Iadeler[Neden] ), "@t", [İade Tutarı] ), [@t], DESC ), Iadeler[Neden] )
+		lineageTag: cab99099-d22f-4fc9-9d40-67f26a6e493b
+
+	measure 'Baskın Neden Metni' =
+			VAR n = [Baskın Neden]
+			VAR p = DIVIDE ( CALCULATE ( [İade Tutarı], Iadeler[Neden] = n ), [İade Tutarı] )
+			VAR k = CALCULATE ( MAXX ( TOPN ( 1, ADDCOLUMNS ( VALUES ( Urunler[Kategori] ), "@t", [İade Tutarı] ), [@t], DESC ), Urunler[Kategori] ), Iadeler[Neden] = n )
+			RETURN "İade tutarının " & FORMAT ( p, "0%" ) & "'i bu nedenle, çoğu " & k
+		lineageTag: 94dce4f3-57ac-446f-aa52-d4d65ba70758
+
+	column IadeNo
+		dataType: string
+		lineageTag: 6c4016e2-3ab7-4ef1-9cd9-139b82444fe8
+		summarizeBy: none
+		sourceColumn: IadeNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IadeTarihi
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 4a29f88a-6997-4b6a-9de0-3a20f10ef0b0
+		summarizeBy: none
+		sourceColumn: IadeTarihi
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SiparisNo
+		dataType: string
+		lineageTag: 471b8a5c-1f75-451c-acbb-625d7aa814b5
+		summarizeBy: none
+		sourceColumn: SiparisNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column UrunKodu
+		dataType: string
+		lineageTag: f5d23ef7-055f-49ee-adb5-d8cd79fa8117
+		summarizeBy: none
+		sourceColumn: UrunKodu
+
+		annotation SummarizationSetBy = Automatic
+
+	column Adet
+		dataType: int64
+		formatString: 0
+		lineageTag: bb6f551f-1cd5-478d-b010-a480149ddffd
+		summarizeBy: none
+		sourceColumn: Adet
+
+		annotation SummarizationSetBy = Automatic
+
+	column Neden
+		dataType: string
+		lineageTag: 07281e41-a706-4b91-9066-a0fec0bc6b0e
+		summarizeBy: none
+		sourceColumn: Neden
+
+		annotation SummarizationSetBy = Automatic
+
+	column MusteriKodu
+		dataType: string
+		lineageTag: 01c7fa4c-1585-4cff-85af-0beeff46d04b
+		summarizeBy: none
+		sourceColumn: MusteriKodu
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirimFiyat
+		dataType: double
+		lineageTag: 5117b05c-bb4c-43cc-9201-775f230f2678
+		summarizeBy: none
+		sourceColumn: BirimFiyat
+
+		annotation SummarizationSetBy = Automatic
+
+	column IskontoOrani
+		dataType: double
+		lineageTag: 1874142b-1bd5-45f6-8dcd-84b69470a68a
+		summarizeBy: none
+		sourceColumn: IskontoOrani
+
+		annotation SummarizationSetBy = Automatic
+
+	column IadeTutari
+		dataType: double
+		formatString: #,0
+		lineageTag: f35944f8-4cda-46b2-9f24-4b200e5a0037
+		summarizeBy: none
+		sourceColumn: IadeTutari
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Iadeler = m
+		mode: import
+		source =
+				let
+				  Kaynak = Csv.Document(File.Contents("C:\KirakCV\Veri\Iadeler.csv"), [Delimiter = ";", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Yükseltilen üst bilgiler" = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+				  #"Değiştirilen sütun türü" = Table.TransformColumnTypes(#"Yükseltilen üst bilgiler", {{"IadeNo", type text}, {"IadeTarihi", type date}, {"SiparisNo", type text}, {"UrunKodu", type text}, {"Adet", Int64.Type}, {"Neden", type text}}, "tr-TR"),
+				  // Yeni ERP modülü Mayıs 2026'dan beri iade adedini eksi yazıyor
+				  #"Mutlak adet" = Table.TransformColumns(#"Değiştirilen sütun türü", {{"Adet", Number.Abs, Int64.Type}}),
+				  // Neden yazımları: boşluk, büyük/küçük harf, Türkçe karaktersiz yazım
+				  #"Neden temiz" = Table.TransformColumns(#"Mutlak adet", {{"Neden", each Text.Proper(Text.Trim(_), "tr-TR"), type text}}),
+				  #"Neden birleşik" = Table.ReplaceValue(Table.ReplaceValue(Table.ReplaceValue(#"Neden temiz", "Olcu Disi", "Ölçü Dışı", Replacer.ReplaceValue, {"Neden"}), "Yuzey Hatasi", "Yüzey Hatası", Replacer.ReplaceValue, {"Neden"}), "Musteri Vazgecti", "Müşteri Vazgeçti", Replacer.ReplaceValue, {"Neden"}),
+				  // İade fişinde fiyat yok: satış satırından al (SiparisNo + UrunKodu)
+				  #"Satışla birleşen" = Table.NestedJoin(#"Neden birleşik", {"SiparisNo", "UrunKodu"}, Satislar, {"SiparisNo", "UrunKodu"}, "Satis", JoinKind.LeftOuter),
+				  #"Genişletilmiş Satis" = Table.ExpandTableColumn(#"Satışla birleşen", "Satis", {"MusteriKodu", "BirimFiyat", "IskontoOrani"}),
+				  #"İade tutarı" = Table.AddColumn(#"Genişletilmiş Satis", "IadeTutari", each [Adet] * [BirimFiyat] * (1 - [IskontoOrani]), type number)
+				in
+				  #"İade tutarı"
+
+	annotation PBI_ResultType = Table
+

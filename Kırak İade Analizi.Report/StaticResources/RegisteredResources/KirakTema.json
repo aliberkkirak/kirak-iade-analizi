@@ -1,0 +1,22 @@
+{
+  "name": "Kırak İade",
+  "dataColors": [
+    "#B3261E",
+    "#E07A70",
+    "#F2B8B0",
+    "#C9B5B2",
+    "#7F1D1D",
+    "#D9A441",
+    "#8C6A66",
+    "#F8DCD8"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F1414",
+  "tableAccent": "#B3261E",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#6B5A58"
+    }
+  }
+}

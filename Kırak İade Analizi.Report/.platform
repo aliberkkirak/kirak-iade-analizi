@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Kırak İade Analizi"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "15ab556a-16b8-4fca-a3c6-d9cbfbdf6504"
+  }
+}

@@ -1,0 +1,24 @@
+relationship AutoDetected_2275e06c-32ad-4638-b462-ca383e964b16
+	fromColumn: Satislar.MusteriKodu
+	toColumn: Musteriler.MusteriKodu
+
+relationship AutoDetected_2cc89c4b-0f15-46d2-b772-d3060b25da91
+	fromColumn: Satislar.UrunKodu
+	toColumn: Urunler.UrunKodu
+
+relationship b635a2ff-b1df-095e-46a0-a9d7a39a12d8
+	fromColumn: Satislar.Tarih
+	toColumn: Takvim.Date
+
+relationship iade_tarih
+	fromColumn: Iadeler.IadeTarihi
+	toColumn: Takvim.Date
+
+relationship iade_urun
+	fromColumn: Iadeler.UrunKodu
+	toColumn: Urunler.UrunKodu
+
+relationship iade_musteri
+	fromColumn: Iadeler.MusteriKodu
+	toColumn: Musteriler.MusteriKodu
+

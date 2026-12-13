@@ -1,0 +1,66 @@
+table Musteriler
+	lineageTag: c79914c5-680b-43d0-a9e4-33ae91218aae
+
+	column MusteriKodu
+		dataType: string
+		lineageTag: f9015f55-8f00-4ba1-94e1-9ca045be743d
+		summarizeBy: none
+		sourceColumn: MusteriKodu
+
+		annotation SummarizationSetBy = Automatic
+
+	column Firma
+		dataType: string
+		lineageTag: 0c2d572a-69ff-4394-bf6c-dba5910d2873
+		summarizeBy: none
+		sourceColumn: Firma
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sektor
+		dataType: string
+		lineageTag: 11ff7d2a-4417-4784-b8f0-db91e03c7852
+		summarizeBy: none
+		sourceColumn: Sektor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sehir
+		dataType: string
+		lineageTag: d4d20439-6103-418a-ab56-16c68d3044c8
+		summarizeBy: none
+		sourceColumn: Sehir
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bolge
+		dataType: string
+		lineageTag: 26065dd9-bccf-4f18-8a04-89e64ba760de
+		summarizeBy: none
+		sourceColumn: Bolge
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kanal
+		dataType: string
+		lineageTag: a215d28d-637f-40ee-9ec7-d9120342690b
+		summarizeBy: none
+		sourceColumn: Kanal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Musteriler = m
+		mode: import
+		source =
+				let
+				  Kaynak = Csv.Document(File.Contents("C:\KirakCV\Veri\Musteriler.csv"), [Delimiter = ";", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Yükseltilen üst bilgiler" = Table.PromoteHeaders(Kaynak, [PromoteAllScalars = true]),
+				  #"Metin kırpıldı" = Table.TransformColumns(#"Yükseltilen üst bilgiler", {{"Sehir", each Text.Trim(_), type nullable text}}),
+				  #"Değer değiştirildi" = Table.ReplaceValue(#"Metin kırpıldı", "IZMIR", "İzmir", Replacer.ReplaceText, {"Sehir"}),
+				  #"Değer değiştirildi 1" = Table.ReplaceValue(#"Değer değiştirildi", "istanbul", "İstanbul", Replacer.ReplaceText, {"Sehir"}),
+				  #"Değer değiştirildi 2" = Table.ReplaceValue(#"Değer değiştirildi 1", "KOCAELİ", "Kocaeli", Replacer.ReplaceText, {"Sehir"})
+				in
+				  #"Değer değiştirildi 2"
+
+	annotation PBI_ResultType = Table
+

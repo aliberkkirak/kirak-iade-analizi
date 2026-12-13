@@ -1,0 +1,106 @@
+﻿MusteriKodu;Firma;Sektor;Sehir;Bolge;Kanal
+M001;Bursa Otomotiv Ltd. Şti.;Otomotiv; Bursa;Marmara;Doğrudan
+M002;Tekirdağ Makina A.Ş.;Makine;Tekirdağ;Marmara;Doğrudan
+M003;Tekirdağ Yapı San. Tic.;Hırdavat;Tekirdağ;Marmara;Doğrudan
+M004;Sakarya Sanayi San. Tic.;Mobilya;Sakarya;Marmara;Bayi
+M005;Tekirdağ Mühendislik San. Tic.;İnşaat;Tekirdağ;Marmara;Doğrudan
+M006;Sakarya Sanayi A.Ş.;Makine;Sakarya;Marmara;Doğrudan
+M007;Tekirdağ Metal A.Ş.;Tarım makineleri;Tekirdağ;Marmara;Doğrudan
+M008;İstanbul Sanayi Ltd. Şti.;Otomotiv;istanbul;Marmara;Doğrudan
+M009;Tekirdağ Otomotiv San. Tic.;Beyaz eşya;Tekirdağ;Marmara;Doğrudan
+M010;Bursa Yapı Ltd. Şti.;Mobilya; Bursa;Marmara;Doğrudan
+M011;Kocaeli Yapı Ltd. Şti.;Otomotiv;Kocaeli;Marmara;Doğrudan
+M012;Bursa Batı Otomotiv Ltd. Şti.;Hırdavat;Bursa;Marmara;Doğrudan
+M013;Tekirdağ Elektrik A.Ş.;Hırdavat;Tekirdağ;Marmara;Bayi
+M014;Kocaeli Elektrik A.Ş.;Elektrik;KOCAELİ;Marmara;Doğrudan
+M015;Tekirdağ Elektrik Ltd. Şti.;Mobilya;Tekirdağ;Marmara;Doğrudan
+M016;İstanbul Otomotiv A.Ş.;Makine;istanbul;Marmara;Bayi
+M017;Kocaeli Yapı San. Tic.;Hırdavat;Kocaeli;Marmara;Bayi
+M018;Bursa Batı Yapı Ltd. Şti.;İnşaat; Bursa;Marmara;Bayi
+M019;İstanbul Otomotiv San. Tic.;Mobilya;İstanbul;Marmara;Doğrudan
+M020;Bursa Ticaret Ltd. Şti.;Beyaz eşya;Bursa;Marmara;Doğrudan
+M021;Kocaeli Batı Yapı San. Tic.;Beyaz eşya;KOCAELİ;Marmara;Bayi
+M022;Kocaeli Metal A.Ş.;Elektrik;KOCAELİ;Marmara;Doğrudan
+M023;Sakarya Yapı Ltd. Şti.;Tarım makineleri;Sakarya;Marmara;Doğrudan
+M024;Sakarya Otomotiv San. Tic.;Mobilya;Sakarya;Marmara;Doğrudan
+M025;Kocaeli Elektrik Ltd. Şti.;Tarım makineleri;KOCAELİ;Marmara;Bayi
+M026;Kocaeli Ticaret Ltd. Şti.;Tarım makineleri;Kocaeli;Marmara;Doğrudan
+M027;Denizli Ticaret San. Tic.;Elektrik;Denizli;Ege;Doğrudan
+M028;Aydın Makina Ltd. Şti.;Hırdavat;Aydın;Ege;Doğrudan
+M029;Manisa Yapı Ltd. Şti.;Tarım makineleri;Manisa;Ege;Doğrudan
+M030;Aydın Elektrik A.Ş.;Elektrik;Aydın;Ege;Doğrudan
+M031;Aydın Metal A.Ş.;Hırdavat;Aydın;Ege;Bayi
+M032;İzmir Sanayi Ltd. Şti.;İnşaat;IZMIR;Ege;Doğrudan
+M033;İzmir Makina San. Tic.;İnşaat;İzmir;Ege;Bayi
+M034;Denizli Metal A.Ş.;İnşaat;Denizli;Ege;Doğrudan
+M035;Denizli Batı Ticaret San. Tic.;Mobilya;Denizli;Ege;Doğrudan
+M036;İzmir Otomotiv A.Ş.;Tarım makineleri;IZMIR;Ege;Bayi
+M037;İzmir Mühendislik San. Tic.;Elektrik;IZMIR;Ege;Doğrudan
+M038;Denizli Metal San. Tic.;Makine;Denizli;Ege;Doğrudan
+M039;Aydın Otomotiv A.Ş.;İnşaat;Aydın;Ege;Doğrudan
+M040;Manisa Ticaret A.Ş.;Beyaz eşya;Manisa;Ege;Doğrudan
+M041;Denizli Yapı A.Ş.;Mobilya;Denizli;Ege;Bayi
+M042;İzmir Elektrik A.Ş.;Mobilya;IZMIR;Ege;Doğrudan
+M043;İzmir Batı Makina San. Tic.;Mobilya;İzmir;Ege;Bayi
+M044;Aydın Ticaret Ltd. Şti.;Elektrik;Aydın;Ege;Doğrudan
+M045;Aydın Batı Elektrik A.Ş.;Beyaz eşya;Aydın;Ege;Doğrudan
+M046;Aydın Sanayi A.Ş.;Hırdavat;Aydın;Ege;Doğrudan
+M047;Kayseri Elektrik A.Ş.;Mobilya;Kayseri;İç Anadolu;Bayi
+M048;Eskişehir Otomotiv Ltd. Şti.;Otomotiv;Eskişehir;İç Anadolu;Doğrudan
+M049;Kayseri Otomotiv Ltd. Şti.;Hırdavat;Kayseri;İç Anadolu;Doğrudan
+M050;Konya Mühendislik San. Tic.;İnşaat;Konya;İç Anadolu;Doğrudan
+M051;Ankara Yapı San. Tic.;Elektrik;Ankara ;İç Anadolu;Doğrudan
+M052;Konya Yapı Ltd. Şti.;Mobilya;Konya;İç Anadolu;Bayi
+M053;Ankara Mühendislik San. Tic.;Hırdavat;Ankara ;İç Anadolu;Doğrudan
+M054;Kayseri Elektrik San. Tic.;Mobilya;Kayseri;İç Anadolu;Doğrudan
+M055;Ankara Batı Mühendislik San. Tic.;Otomotiv;Ankara ;İç Anadolu;Bayi
+M056;Ankara Merkez Mühendislik San. Tic.;Mobilya;Ankara ;İç Anadolu;Doğrudan
+M057;Konya Batı Mühendislik San. Tic.;İnşaat;Konya;İç Anadolu;Bayi
+M058;Eskişehir Otomotiv A.Ş.;Beyaz eşya;Eskişehir;İç Anadolu;Doğrudan
+M059;Ankara Sanayi A.Ş.;Makine;Ankara;İç Anadolu;Doğrudan
+M060;Konya Otomotiv A.Ş.;Mobilya;Konya;İç Anadolu;Doğrudan
+M061;Konya Makina A.Ş.;Beyaz eşya;Konya;İç Anadolu;Doğrudan
+M062;Ankara Elektrik A.Ş.;Tarım makineleri;Ankara ;İç Anadolu;Bayi
+M063;Eskişehir Makina A.Ş.;Makine;Eskişehir;İç Anadolu;Doğrudan
+M064;Antalya Otomotiv A.Ş.;Mobilya;Antalya;Akdeniz;Doğrudan
+M065;Antalya Makina San. Tic.;İnşaat;Antalya;Akdeniz;Bayi
+M066;Mersin Elektrik Ltd. Şti.;Mobilya;Mersin;Akdeniz;Doğrudan
+M067;Antalya Yapı A.Ş.;Makine;Antalya;Akdeniz;Doğrudan
+M068;Adana Metal San. Tic.;Makine;Adana;Akdeniz;Bayi
+M069;Mersin Makina San. Tic.;Makine;Mersin;Akdeniz;Doğrudan
+M070;Mersin Yapı San. Tic.;İnşaat;Mersin;Akdeniz;Doğrudan
+M071;Antalya Makina Ltd. Şti.;İnşaat;Antalya;Akdeniz;Bayi
+M072;Antalya Makina A.Ş.;Mobilya;Antalya;Akdeniz;Bayi
+M073;Antalya Batı Makina Ltd. Şti.;Mobilya;Antalya;Akdeniz;Doğrudan
+M074;Antalya Mühendislik A.Ş.;Makine;Antalya;Akdeniz;Bayi
+M075;Trabzon Makina A.Ş.;Hırdavat;Trabzon;Karadeniz;Doğrudan
+M076;Trabzon Yapı San. Tic.;Elektrik;Trabzon;Karadeniz;Bayi
+M077;Samsun Elektrik Ltd. Şti.;Mobilya;Samsun;Karadeniz;Doğrudan
+M078;Çorum Elektrik A.Ş.;Otomotiv;Çorum;Karadeniz;Doğrudan
+M079;Çorum Yapı A.Ş.;İnşaat;Çorum;Karadeniz;Doğrudan
+M080;Çorum Makina San. Tic.;İnşaat;Çorum;Karadeniz;Doğrudan
+M081;Çorum Elektrik San. Tic.;Hırdavat;Çorum;Karadeniz;Bayi
+M082;Samsun Makina San. Tic.;Hırdavat;Samsun;Karadeniz;Doğrudan
+M083;Şanlıurfa Mühendislik Ltd. Şti.;Makine;Şanlıurfa;Güneydoğu Anadolu;Bayi
+M084;Şanlıurfa Otomotiv A.Ş.;Makine;Şanlıurfa;Güneydoğu Anadolu;Bayi
+M085;Şanlıurfa Ticaret Ltd. Şti.;Tarım makineleri;Şanlıurfa;Güneydoğu Anadolu;Doğrudan
+M086;Gaziantep Otomotiv Ltd. Şti.;Hırdavat;Gaziantep;Güneydoğu Anadolu;Doğrudan
+M087;Gaziantep Makina A.Ş.;Beyaz eşya;Gaziantep;Güneydoğu Anadolu;Doğrudan
+M088;Gaziantep Yapı Ltd. Şti.;Tarım makineleri;Gaziantep;Güneydoğu Anadolu;Doğrudan
+M089;Malatya Ticaret San. Tic.;Beyaz eşya;Malatya;Doğu Anadolu;Doğrudan
+M090;Erzurum Ticaret San. Tic.;İnşaat;Erzurum;Doğu Anadolu;Doğrudan
+M091;Malatya Elektrik San. Tic.;Makine;Malatya;Doğu Anadolu;Doğrudan
+M092;Erzurum Mühendislik San. Tic.;Beyaz eşya;Erzurum;Doğu Anadolu;Doğrudan
+M093;Erzurum Batı Mühendislik San. Tic.;Beyaz eşya;Erzurum;Doğu Anadolu;Doğrudan
+M094;Tiflis Industrial Ltd;Makine;Tiflis;İhracat;İhracat
+M095;Tiflis Trade OOD;Elektrik;Tiflis;İhracat;İhracat
+M096;Plovdiv Trade OOD;Beyaz eşya;Plovdiv;İhracat;İhracat
+M097;Tiflis Technik GmbH;Mobilya;Tiflis;İhracat;İhracat
+M098;Plovdiv Metallbau GmbH;Otomotiv;Plovdiv;İhracat;İhracat
+M099;Bakü Trade OOD;Otomotiv;Bakü;İhracat;İhracat
+M100;Köln Industrial Ltd;İnşaat;Köln;İhracat;İhracat
+M101;Bakü Technik GmbH;Mobilya;Bakü;İhracat;İhracat
+M102;Bakü Batı Trade OOD;İnşaat;Bakü;İhracat;İhracat
+M103;Tiflis Batı Trade OOD;Makine;Tiflis;İhracat;İhracat
+M104;Bakü Batı Technik GmbH;Makine;Bakü;İhracat;İhracat
+M105;Plovdiv Technik GmbH;Otomotiv;Plovdiv;İhracat;İhracat

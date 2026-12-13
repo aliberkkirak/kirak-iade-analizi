@@ -1,0 +1,23 @@
+model Model
+	culture: tr-TR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: tr-TR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Satislar_2024","Satislar_2025","Satislar_2026","Satislar","Musteriler","Urunler","Maliyet Artisi","Iadeler"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Satislar
+ref table Musteriler
+ref table Urunler
+ref table Takvim
+ref table Iadeler
+
+ref cultureInfo tr-TR
+

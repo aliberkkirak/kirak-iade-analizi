@@ -1,0 +1,220 @@
+table Satislar
+	lineageTag: a4616be9-14c8-4928-a40c-5615ada5d6fb
+
+	measure Ciro = SUM ( Satislar[Net Tutar] )
+		formatString: #,0
+		lineageTag: 5a351554-c239-4f39-b305-57323b67fa7e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Kâr = [Ciro] - SUM ( Satislar[Maliyet] )
+		formatString: #,0
+		lineageTag: 212eb4dc-a699-4b61-976d-398d0d5a122a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Kâr Marjı' = DIVIDE ( [Kâr], [Ciro] )
+		formatString: %0.00;-%0.00;%0.00
+		lineageTag: 573b0c61-394c-4c06-b0fc-9777a01c28ce
+
+	measure 'Ciro GY' = CALCULATE ( [Ciro], SAMEPERIODLASTYEAR ( Takvim[Date] ) )
+		lineageTag: d0c16e83-2f99-4e61-9a55-6959b487f06b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Büyüme %' = DIVIDE ( [Ciro] - [Ciro GY], [Ciro GY] )
+		formatString: %0.00;-%0.00;%0.00
+		lineageTag: 9a4f5628-e703-44af-a7c2-6870bba68abb
+
+	measure 'Sipariş Sayısı' = DISTINCTCOUNT ( Satislar[SiparisNo] ) // yapay zekâ desteğiyle eklendi
+		formatString: #,0
+		lineageTag: 1c6f94bc-6384-488e-b241-6eebcd2b477d
+
+	measure 'Sipariş GY' = CALCULATE ( [Sipariş Sayısı], SAMEPERIODLASTYEAR ( Takvim[Date] ) ) // yapay zekâ desteğiyle eklendi
+		formatString: #,0
+		lineageTag: fb7ac614-b82e-4518-a928-d3c3e559204a
+
+	measure 'Kâr GY' = CALCULATE ( [Kâr], SAMEPERIODLASTYEAR ( Takvim[Date] ) ) // yapay zekâ desteğiyle eklendi
+		formatString: #,0
+		lineageTag: 9d3cbc95-2b98-4fe6-930e-adb109c70d5a
+
+	measure 'Marj GY' = CALCULATE ( [Kâr Marjı], SAMEPERIODLASTYEAR ( Takvim[Date] ) ) // yapay zekâ desteğiyle eklendi
+		formatString: 0.0%
+		lineageTag: 89fb24ff-c87a-43a6-aca2-19ec2c303279
+
+	measure Zam = SWITCH ( SELECTEDVALUE ( Takvim[Yil] ), 2025, 0.32, 2026, 0.24 ) // yapay zekâ desteğiyle eklendi: liste fiyatı yıllık zammı
+		formatString: 0%
+		lineageTag: 0f22a885-0379-4556-9e4e-94e5bdab76f6
+
+	measure 'Ciro Değişim' =
+			VAR b = [Büyüme %]
+			RETURN IF ( ISBLANK ( b ), "Önceki yıl yok", IF ( b >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( b ), "0.0%" ) & "  geçen yıla göre" ) // yapay zekâ desteğiyle eklendi
+		lineageTag: d57f013c-dcc8-453f-a3fb-f3046a8c1101
+
+	measure 'Kâr Değişim' =
+			VAR b = DIVIDE ( [Kâr] - [Kâr GY], [Kâr GY] )
+			RETURN IF ( ISBLANK ( [Kâr GY] ), "Önceki yıl yok", IF ( b >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( b ), "0.0%" ) & "  geçen yıla göre" ) // yapay zekâ desteğiyle eklendi
+		lineageTag: d5d51249-4438-4be2-a85c-5772e448192c
+
+	measure 'Marj Değişim' =
+			VAR d = [Kâr Marjı] - [Marj GY]
+			RETURN IF ( ISBLANK ( [Marj GY] ), "Önceki yıl yok", IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ) * 100, "0.0" ) & " puan  geçen yıla göre" ) // yapay zekâ desteğiyle eklendi
+		lineageTag: 488c9057-c477-4cab-bc3e-37a70d52da17
+
+	measure 'Sipariş Değişim' =
+			VAR b = DIVIDE ( [Sipariş Sayısı] - [Sipariş GY], [Sipariş GY] )
+			RETURN IF ( ISBLANK ( [Sipariş GY] ), "Önceki yıl yok", IF ( b >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( b ), "0.0%" ) & "  geçen yıla göre" ) // yapay zekâ desteğiyle eklendi
+		lineageTag: aa5ae861-daf9-4a7b-aa92-c12773e117cc
+
+	measure 'Ciro Renk' = IF ( [Büyüme %] >= 0, "#1E8E5A", "#C0392B" ) // yapay zekâ desteğiyle eklendi
+		lineageTag: 05cd1864-08a5-4999-afd0-de4aa32f11ea
+
+	measure 'Kâr Renk' = IF ( [Kâr] >= [Kâr GY], "#1E8E5A", "#C0392B" ) // yapay zekâ desteğiyle eklendi
+		lineageTag: aae808b1-a627-4946-aeff-0a3080c3b008
+
+	measure 'Marj Renk' = IF ( [Kâr Marjı] >= [Marj GY], "#1E8E5A", "#C0392B" ) // yapay zekâ desteğiyle eklendi
+		lineageTag: b36f30d4-e846-46a7-a4d9-2bbd6ad098cf
+
+	measure 'Sipariş Renk' = IF ( [Sipariş Sayısı] >= [Sipariş GY], "#1E8E5A", "#C0392B" ) // yapay zekâ desteğiyle eklendi
+		lineageTag: 0edea08f-36f0-4bff-be6e-ef2dc63a1121
+
+	measure 'Öne Çıkan Bölge' =
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( Musteriler[Bolge] ), "@b", [Büyüme %] ), NOT ISBLANK ( [@b] ) )
+			RETURN MAXX ( TOPN ( 1, t, [@b], DESC ), Musteriler[Bolge] ) // yapay zekâ desteğiyle eklendi
+		lineageTag: 63a9f249-3bf7-48c8-9bc0-21116bdb577f
+
+	measure 'Öne Çıkan Bölge Metni' =
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( Musteriler[Bolge] ), "@b", [Büyüme %] ), NOT ISBLANK ( [@b] ) )
+			VAR b = MAXX ( TOPN ( 1, t, [@b], DESC ), [@b] )
+			VAR z = [Zam]
+			RETURN IF ( ISBLANK ( b ), "Karşılaştırma için önceki yıl yok",
+				"Ciro " & FORMAT ( b, "0.0%" ) & " arttı, zammın " & FORMAT ( ABS ( b - z ) * 100, "0" ) & " puan " & IF ( b >= z, "üstünde", "altında" ) ) // yapay zekâ desteğiyle eklendi
+		lineageTag: 02a26917-73dd-48ec-85ab-4e7e29245300
+
+	measure 'Geride Kalan Bölge' =
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( Musteriler[Bolge] ), "@b", [Büyüme %] ), NOT ISBLANK ( [@b] ) )
+			RETURN MAXX ( TOPN ( 1, t, [@b], ASC ), Musteriler[Bolge] ) // yapay zekâ desteğiyle eklendi
+		lineageTag: b2a35d57-6b8f-408b-93c5-7c2dbcfb7e41
+
+	measure 'Geride Kalan Bölge Metni' =
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( Musteriler[Bolge] ), "@b", [Büyüme %] ), NOT ISBLANK ( [@b] ) )
+			VAR b = MAXX ( TOPN ( 1, t, [@b], ASC ), [@b] )
+			VAR z = [Zam]
+			RETURN IF ( ISBLANK ( b ), "Karşılaştırma için önceki yıl yok",
+				"Ciro yalnız " & FORMAT ( b, "0.0%" ) & " arttı" & IF ( b < z, ": zamdan az, yani reel küçülme", "" ) ) // yapay zekâ desteğiyle eklendi
+		lineageTag: e3c71336-6f89-44c5-aa21-c0ef1da7069e
+
+	measure 'En Büyük Müşteri' = MAXX ( TOPN ( 1, VALUES ( Musteriler[Firma] ), [Ciro], DESC ), Musteriler[Firma] ) // yapay zekâ desteğiyle eklendi
+		lineageTag: 929cb977-dcdf-4fba-ad64-38937548a136
+
+	measure 'En Büyük Müşteri Metni' =
+			VAR c = MAXX ( TOPN ( 1, VALUES ( Musteriler[Firma] ), [Ciro], DESC ), [Ciro] )
+			RETURN "Toplam cironun " & FORMAT ( DIVIDE ( c, [Ciro] ), "0.0%" ) & " payı tek bu müşteride" // yapay zekâ desteğiyle eklendi
+		lineageTag: 5d0b1f0b-5770-4ce5-99f7-710e64d45a28
+
+	column SiparisNo
+		dataType: string
+		lineageTag: 9a3a2183-f72c-4802-add0-e7b569dfed65
+		summarizeBy: none
+		sourceColumn: SiparisNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tarih
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 20d28a23-c464-463a-bbe9-44e3fc89d78b
+		summarizeBy: none
+		sourceColumn: Tarih
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MusteriKodu
+		dataType: string
+		lineageTag: 0b03f36f-4d10-4071-a5f0-aa6929ba9d8b
+		summarizeBy: none
+		sourceColumn: MusteriKodu
+
+		annotation SummarizationSetBy = Automatic
+
+	column UrunKodu
+		dataType: string
+		lineageTag: 6bb07a44-ac73-4525-a491-32fbcb9604dc
+		summarizeBy: none
+		sourceColumn: UrunKodu
+
+		annotation SummarizationSetBy = Automatic
+
+	column Adet
+		dataType: int64
+		formatString: 0
+		lineageTag: fffd68ff-e5a0-435e-94a6-f17b4335e8fe
+		summarizeBy: sum
+		sourceColumn: Adet
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirimFiyat
+		dataType: double
+		lineageTag: 4f6a2053-ceb5-45f3-8e20-b4d6ef1f7a12
+		summarizeBy: sum
+		sourceColumn: BirimFiyat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IskontoOrani
+		dataType: double
+		lineageTag: be331504-aba7-4800-8996-a1bfc4190ac4
+		summarizeBy: sum
+		sourceColumn: IskontoOrani
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net Tutar'
+		dataType: double
+		lineageTag: dca183e0-9220-406c-abfe-735583f79486
+		summarizeBy: sum
+		sourceColumn: Net Tutar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Maliyet
+		dataType: double
+		lineageTag: b60502f1-b17f-45c1-8775-a6e2a21a8157
+		summarizeBy: sum
+		sourceColumn: Maliyet
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Satislar = m
+		mode: import
+		source =
+				let
+				  Kaynak = Table.Combine({Satislar_2024, Satislar_2025, Satislar_2026}),
+				  #"Yinelenenler kaldırıldı" = Table.Distinct(Kaynak, {"SiparisNo", "Tarih", "MusteriKodu", "UrunKodu", "Adet", "BirimFiyat", "IskontoOrani"}),
+				  #"Özel eklendi" = Table.AddColumn(#"Yinelenenler kaldırıldı", "Net Tutar", each [Adet] * [BirimFiyat] * (1 - [IskontoOrani])),
+				  #"Değiştirilen sütun türü" = Table.TransformColumnTypes(#"Özel eklendi", {{"Net Tutar", type number}}),
+				  #"Yıl eklendi" = Table.AddColumn(#"Değiştirilen sütun türü", "Yıl", each Date.Year([Tarih]), type nullable number),
+				  #"Sütunlar yeniden sıralandı" = Table.ReorderColumns(#"Yıl eklendi", {"SiparisNo", "Tarih", "Yıl", "MusteriKodu", "UrunKodu", "Adet", "BirimFiyat", "IskontoOrani", "Net Tutar"}),
+				  #"Birleştirilen sorgular" = Table.NestedJoin(#"Sütunlar yeniden sıralandı", {"Yıl"}, #"Maliyet Artisi", {"Yil"}, "Maliyet Artisi", JoinKind.LeftOuter),
+				  #"Genişletilmiş Maliyet Artisi" = Table.ExpandTableColumn(#"Birleştirilen sorgular", "Maliyet Artisi", {"MaliyetCarpani"}, {"MaliyetCarpani"}),
+				  #"Sütunlar yeniden sıralandı 1" = Table.ReorderColumns(#"Genişletilmiş Maliyet Artisi", {"SiparisNo", "Tarih", "Yıl", "MaliyetCarpani", "MusteriKodu", "UrunKodu", "Adet", "BirimFiyat", "IskontoOrani", "Net Tutar"}),
+				  #"Birleştirilen sorgular 1" = Table.NestedJoin(#"Sütunlar yeniden sıralandı 1", {"UrunKodu"}, Urunler, {"UrunKodu"}, "Urunler", JoinKind.LeftOuter),
+				  #"Genişletilmiş Urunler" = Table.ExpandTableColumn(#"Birleştirilen sorgular 1", "Urunler", {"BirimMaliyet2024"}, {"BirimMaliyet2024"}),
+				  #"Özel eklendi 1" = Table.TransformColumnTypes(Table.AddColumn(#"Genişletilmiş Urunler", "Maliyet", each [Adet] * [BirimMaliyet2024] * [MaliyetCarpani]), {{"Maliyet", type number}}),
+				  #"Sütunlar kaldırıldı" = Table.RemoveColumns(#"Özel eklendi 1", {"BirimMaliyet2024", "MaliyetCarpani", "Yıl"})
+				in
+				  #"Sütunlar kaldırıldı"
+
+	annotation PBI_ResultType = Table
+
